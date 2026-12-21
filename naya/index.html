@@ -1,18 +1,254 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NAYA Massage · Menu</title>
-<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#111;color:#fff;font:600 16px/1.4 system-ui,-apple-system,sans-serif;text-align:center}h1{font-size:36px;letter-spacing:.24em;margin:0 0 12px}p{color:#DCE9DF;margin:0}a{color:#DCE9DF}</style>
-</head><body>
-<main><h1>NAYA</h1><p>Opening the menu…</p><noscript><p><a href="https://claude.ai/artifact/EVUUzX9kEk9ss1HzshWLxp">Open the menu</a></p></noscript></main>
+<meta name="claude:search" content="A guided massage menu for a spa in Phuket that works like a gentle salesperson. Guests pick one of eight languages, see the three most popular massages, choose a duration, get one or two well-worded add-on offers, then show a Thai order ticket to staff. Clean black, white and soft sage phone page.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700&family=Noto+Sans+Thai:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* One family (Manrope 400/600/700), black + white + soft sage. Spacing scale: 8 / 12 / 16 / 20 / 24 / 40.
+   Page gutter 20px = card padding 20px; 16px between cards; 40px between sections. */
+:root{color-scheme:light;--bg:#F6F6F3;--card:#FFFFFF;--ink:#111111;--mut:#6E6E6A;--line:#E6E6E1;--sage:#DCE9DF;--sage2:#EEF5F0;--deep:#111111;--ok:#2E6B4F}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,"Noto Sans Thai",system-ui,-apple-system,"Segoe UI","Noto Sans","PingFang SC","Apple SD Gothic Neo","Noto Sans KR","Noto Sans Arabic","Noto Sans Devanagari",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+button,a{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-decoration:none}
+button:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.wrap{max-width:560px;margin:0 auto;padding:0 20px 120px}
+.ser{font-weight:700}
+
+header{background:var(--deep);color:#fff;margin:0 -20px;padding:40px 20px 32px;text-align:center}
+header h1{font-size:36px;line-height:1;font-weight:700;letter-spacing:.24em;padding-inline-start:.24em}
+header .sub{font-size:13px;font-weight:600;color:var(--sage);margin-top:12px}
+header p{font-size:16px;margin-top:16px;color:#D8D8D4}
+.langs{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:8px;overflow-x:auto;padding:16px 0;scrollbar-width:none}
+.langs button{flex:0 0 auto;padding:0 16px;border-radius:99px;background:var(--card);border:1px solid var(--line);font-size:14px;font-weight:600;min-height:44px}
+.langs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+h2{font-size:22px;line-height:1.2;font-weight:700;margin:24px 0 16px}
+.pop{display:grid;gap:16px}
+.pc{display:block;width:100%;text-align:start;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;position:relative}
+.pc .rk{position:absolute;top:20px;inset-inline-end:20px;background:var(--sage);color:var(--ink);font-size:12px;font-weight:700;border-radius:99px;padding:4px 10px}
+.pc .nm{font-weight:700;font-size:18px;line-height:1.3;padding-inline-end:48px}
+.pc .ln{color:var(--mut);font-size:15px;margin-top:8px}
+.pc .fr{margin-top:16px;font-weight:700;font-size:16px}
+.more{margin:24px 0 0;width:100%;border:1px solid var(--ink);border-radius:16px;padding:0 20px;font-weight:600;min-height:52px}
+#full{margin-top:16px}
+.cat{margin-top:8px}.cat summary{list-style:none;cursor:pointer;font-size:18px;font-weight:700;padding:20px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between}
+.cat summary::after{content:"+";font-weight:400}.cat[open] summary::after{content:"–"}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;width:100%;text-align:start;padding:16px 0;border-bottom:1px solid var(--line);min-height:56px}
+.row .nm{font-weight:600;font-size:16px}.row .th{font-size:13px;color:var(--mut);margin-top:4px}.row b{white-space:nowrap;font-weight:700}
+
+.rev{display:block;text-align:center;margin-top:40px;background:var(--sage2);border-radius:20px;padding:24px 20px}
+.rev .st{font-size:20px;letter-spacing:6px;color:var(--ink)}.rev b{display:block;margin-top:8px;font-size:17px}.rev span{display:block;font-size:14px;color:var(--mut);margin-top:4px}
+.pw{text-align:center;font-size:12px;color:var(--mut);margin-top:24px}
+
+.ov{position:fixed;inset:0;background:rgba(17,17,17,.45);z-index:20;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sh{background:var(--bg);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .28s ease}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.sh .x{float:right;font-size:14px;font-weight:600;color:var(--mut);padding:0 12px;min-height:44px;margin:-8px -8px 0 0}
+.sh h3{font-size:24px;line-height:1.2;font-weight:700;margin-bottom:8px}
+.sh .th{color:var(--mut);font-size:15px;margin-bottom:24px}
+.durs{display:grid;gap:12px}
+.dur{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0 20px;min-height:60px;font-size:17px;font-weight:600}
+.dur.rec{border:2px solid var(--ink)}
+.dur .tg{font-size:12px;background:var(--sage);color:var(--ink);border-radius:99px;padding:3px 10px;margin-inline-start:8px;font-weight:700}
+.dur b{white-space:nowrap;font-weight:700}
+.off{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.off .ic{display:inline-block;font-size:12px;font-weight:700;background:var(--sage);border-radius:99px;padding:4px 10px}
+.off .tt{font-weight:700;font-size:20px;line-height:1.25;margin-top:12px}.off .tx{color:var(--mut);font-size:15px;margin-top:8px}
+.off .pr{font-size:24px;font-weight:700;margin-top:16px}
+.yes{display:block;width:100%;background:var(--ink);color:#fff;font-weight:700;border-radius:16px;padding:0 20px;margin-top:24px;min-height:56px;font-size:17px}
+.no{display:block;width:100%;color:var(--mut);padding:0 20px;margin-top:8px;min-height:48px;font-size:15px;font-weight:600}
+.sum .li{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:16px}
+.sum .li b{white-space:nowrap}.sum .tot{display:flex;justify-content:space-between;font-size:24px;font-weight:700;margin-top:16px}
+.sum .add{color:var(--ok);font-size:13px;font-weight:700}
+
+.staff{position:fixed;inset:0;background:var(--ink);color:#fff;z-index:30;display:none;flex-direction:column;padding:24px 20px;overflow:auto}
+.staff.show{display:flex}
+.staff h3{font-size:28px;font-weight:700}.staff .lg{color:#BDBDB8;margin:8px 0 24px;font-size:17px}
+.staff .li{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid rgba(255,255,255,.2);padding:16px 0;font-size:21px}
+.staff .ad{display:inline-block;background:var(--sage);color:var(--ink);font-size:14px;font-weight:700;border-radius:8px;padding:2px 8px;margin-inline-end:8px}
+.staff .tot{display:flex;justify-content:space-between;font-size:30px;font-weight:700;margin-top:24px}
+.staff .x{align-self:flex-start;background:rgba(255,255,255,.16);border-radius:99px;padding:0 20px;margin-bottom:24px;min-height:44px;font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>NAYA</h1><div class="sub">MASSAGE · PHUKET</div><p id="tag"></p></header>
+<nav class="langs" id="langs" aria-label="Language"></nav>
+
+<h2 id="hPop"></h2>
+<div class="pop" id="pop"></div>
+<button class="more" id="moreBtn"></button>
+<div id="full" hidden></div>
+
+<a class="rev" id="rev" target="_blank" rel="noopener"><div class="st">★★★★★</div><b id="revt"></b><span id="revs"></span></a>
+<p class="pw">Sabai+ · digital add-on assistant</p>
+</div>
+
+<div class="ov" id="ov"><div class="sh" id="sh" role="dialog" aria-modal="true"></div></div>
+
+<div class="staff" id="staff" dir="ltr"><button class="x" id="sclose"></button><h3>รายการที่ลูกค้าเลือก</h3><div class="lg" id="slang"></div><div id="slist"></div><div class="tot"><span>รวม</span><span id="stot"></span></div></div>
+
 <script>
-(function(){
-  var go=function(){location.replace("https://claude.ai/artifact/EVUUzX9kEk9ss1HzshWLxp")};
-  var done=false,fin=function(){if(!done){done=true;go()}};
-  try{
-    var u="https://sabaiplus.goatcounter.com/count?p="+encodeURIComponent("/naya/scan")+"&t="+encodeURIComponent("NAYA scan")+"&r="+encodeURIComponent(document.referrer)+"&s="+encodeURIComponent(screen.width+","+screen.height+","+(window.devicePixelRatio||1))+"&rnd="+Math.random().toString(36).slice(2);
-    var i=new Image();i.onload=fin;i.onerror=fin;i.src=u;
-  }catch(e){}
-  setTimeout(fin,1200);
-})();
+{
+const SALON={cur:"฿",review:"https://www.google.com/maps/search/?api=1&query=NAYA+Massage+Phuket+Town"};
+/* Counter: GoatCounter pixel. No names, phones or cookies are collected. Open the page with ?test=1 once to stop counting this phone, ?test=0 to count again. */
+const Q=new URLSearchParams(location.search).get("test");
+try{if(Q==="1")localStorage.setItem("sabai-test","1");if(Q==="0")localStorage.removeItem("sabai-test")}catch(e){}
+const isTest=()=>{if(Q==="1")return true;try{return localStorage.getItem("sabai-test")==="1"}catch(e){return false}};
+const hit=(p,ev)=>{if(isTest())return;try{const i=new Image();i.src="https://sabaiplus.goatcounter.com/count?p="+encodeURIComponent(p)+"&t="+encodeURIComponent(p)+(ev?"&e=true":"&r="+encodeURIComponent(document.referrer))+"&s="+encodeURIComponent(screen.width+","+screen.height+","+(window.devicePixelRatio||1))+"&rnd="+Math.random().toString(36).slice(2)}catch(e){}};
+const track=(ev)=>hit("naya/"+ev,true);
+const LANGS={en:["English","ภาษาอังกฤษ"],ru:["Русский","ภาษารัสเซีย"],zh:["中文","ภาษาจีน"],hi:["हिन्दी","ภาษาฮินดี"],de:["Deutsch","ภาษาเยอรมัน"],fr:["Français","ภาษาฝรั่งเศส"],ko:["한국어","ภาษาเกาหลี"],ar:["العربية","ภาษาอาหรับ"]};
+const CATS={
+en:{thai:"Thai massage",oil:"Oil & aromatherapy",ther:"Therapy & hot stone",focus:"Foot, head & shoulders"},
+ru:{thai:"Тайский массаж",oil:"Масла и ароматерапия",ther:"Терапия и горячие камни",focus:"Стопы, голова и плечи"},
+zh:{thai:"泰式按摩",oil:"精油与芳香疗法",ther:"理疗与热石",focus:"足部、头部与肩部"},
+hi:{thai:"थाई मसाज",oil:"तेल और अरोमा",ther:"थेरेपी और हॉट स्टोन",focus:"पैर, सिर और कंधे"},
+ar:{thai:"التدليك التايلاندي",oil:"الزيوت والعطور",ther:"علاجي وحجر ساخن",focus:"القدمين والرأس والكتفين"},
+de:{thai:"Thai-Massage",oil:"Öl & Aromatherapie",ther:"Therapie & Hot Stone",focus:"Füße, Kopf & Schultern"},
+fr:{thai:"Massage thaï",oil:"Huiles & aromathérapie",ther:"Thérapie & pierres chaudes",focus:"Pieds, tête & épaules"},
+ko:{thai:"타이 마사지",oil:"오일 & 아로마테라피",ther:"테라피 & 핫스톤",focus:"발·머리·어깨"}};
+const N=(en,ru,zh,hi,ar,de)=>({en,ru,zh,hi,ar,de});
+const S=[
+["n4","thai","นวดไทย",{60:300,90:500,120:600},N("Traditional Thai massage","Традиционный тайский массаж","传统泰式按摩","पारंपरिक थाई मसाज","التدليك التايلاندي التقليدي","Traditionelle Thai-Massage"),["n2","n1"]],
+["n5","thai","นวดไทยน้ำมัน",{60:500,90:650,120:900},N("Thai massage with oil","Тайский массаж с маслом","泰式混合精油按摩","तेल के साथ थाई मसाज","تدليك تايلاندي بالزيت","Thai-Massage mit Öl"),["n2","n1"]],
+["r4","thai","นวดไทยด้วยยาหม่องสมุนไพร",{60:400,90:550,120:700},N("Thai herbal balm massage","Тайский массаж с травяным бальзамом","草本膏泰式传统按摩","हर्बल बाम थाई मसाज","تدليك تايلاندي ببلسم الأعشاب","Thai-Massage mit Kräuterbalsam"),["n2"]],
+["r5","thai","นวดไทย & นวดเท้า",{60:450,90:550,120:650},N("Thai & foot massage","Тайский массаж + массаж стоп","泰式按摩和足部按摩","थाई और पैरों की मसाज","تدليك تايلاندي + القدمين","Thai- & Fußmassage"),["n1"]],
+["r6","thai","นวดไทย & นวดคอ บ่า-ไหล่",{60:500,90:650,120:750},N("Thai & neck-shoulder massage","Тайский массаж + шея и плечи","泰式按摩与颈肩按摩","थाई और गर्दन-कंधे की मसाज","تدليك تايلاندي + الرقبة والكتفين","Thai- & Nacken-Schulter-Massage"),["n2"]],
+["n6","oil","นวดน้ำมันแบบไม่มีกลิ่น",{60:500,90:700,120:900},N("Relaxing oil massage (unscented)","Расслабляющий масляный массаж (без запаха)","无香精油按摩","रिलैक्सिंग ऑयल मसाज (बिना खुशबू)","تدليك استرخاء بالزيت (بدون رائحة)","Entspannende Ölmassage (ohne Duft)"),["n2","n1"]],
+["n7","oil","นวดน้ำมันกลิ่นอโรม่าผ่อนคลาย",{60:550,90:800,120:1000},N("Aromatherapy oil massage","Ароматерапевтический масляный массаж","舒缓的芳香精油按摩","अरोमाथेरेपी ऑयल मसाज","تدليك بالزيوت العطرية","Aromatherapie-Ölmassage"),["n2","n1"]],
+["n9","oil","นวดน้ำมันอโรม่าแบบอุ่นร้อน",{60:650,90:1000,120:1200},N("Warm aromatherapy oil massage","Массаж тёплым ароматическим маслом","温热香薰精油按摩","गर्म अरोमा ऑयल मसाज","تدليك بالزيت العطري الدافئ","Warme Aromaöl-Massage"),["n2","n1"]],
+["n10","oil","นวดน้ำมันมะพร้าวสกัดบริสุทธิ์",{60:650,90:900,120:1200},N("Organic virgin coconut oil massage","Массаж органическим кокосовым маслом","有机初榨椰子油按摩","ऑर्गेनिक नारियल तेल मसाज","تدليك بزيت جوز الهند العضوي","Massage mit Bio-Kokosöl"),["n2","n1"]],
+["r1","oil","นวดน้ำมันอโรม่า & คอ บ่า ไหล่ และเท้า",{60:600,90:800,120:1000},N("Aroma oil + neck, shoulders, back & foot","Аромамасло + шея, плечи, спина и стопы","芳香精油+颈肩背及足部按摩","अरोमा ऑयल + गर्दन, कंधे, पीठ और पैर","زيت عطري + الرقبة والكتفين والظهر والقدمين","Aromaöl + Nacken, Schultern, Rücken & Füße"),["n1"]],
+["r2","oil","นวดน้ำมัน & นวดคอ บ่า ไหล่ หลัง",{60:550,90:700,120:900},N("Oil massage + neck, shoulders & back","Масляный массаж + шея, плечи и спина","精油按摩+颈肩背按摩","ऑयल मसाज + गर्दन, कंधे और पीठ","تدليك بالزيت + الرقبة والكتفين والظهر","Ölmassage + Nacken, Schultern & Rücken"),["n2"]],
+["r11","oil","นวดเจลว่านหางจระเข้ หลังอาบแดด",{60:600,90:800,120:1000},N("Aloe vera cool gel massage (after sun)","Массаж охлаждающим гелем алоэ (после солнца)","芦荟清凉凝胶按摩（晒后）","एलोवेरा कूल जेल मसाज (धूप के बाद)","تدليك بجل الصبار البارد (بعد الشمس)","Aloe-Vera-Kühlgel-Massage (After Sun)"),["n2"]],
+["r12","oil","สครับผิว และ นวดน้ำมันอโรม่า",{90:800,120:980},N("Body scrub + aromatherapy oil massage","Скраб тела + ароматерапевтический массаж","身体磨砂和芳香按摩","बॉडी स्क्रब + अरोमा ऑयल मसाज","تقشير الجسم + تدليك بالزيت العطري","Körperpeeling + Aromaöl-Massage"),["n2"]],
+["n8","ther","นวดสปอร์ต นวดเน้นกล้ามเนื้อชั้นลึก",{60:650,90:900,120:1150},N("Sport oil / deep tissue massage","Спортивный / глубокий массаж мышц","运动精油按摩 | 深层组织按摩","स्पोर्ट्स / डीप टिश्यू मसाज","تدليك رياضي / الأنسجة العميقة","Sport- / Tiefengewebsmassage"),["n2","n3"]],
+["r7","ther","นวดน้ำมันอโรม่า + หินร้อน",{60:900,90:1000,120:1300},N("Aroma oil & hot stone massage","Аромамасло + горячие камни","热石芳香精油按摩","अरोमा ऑयल और हॉट स्टोन मसाज","تدليك بالزيت العطري والحجر الساخن","Aromaöl- & Hot-Stone-Massage"),["n2"]],
+["r8","ther","นวดเน้นกล้ามเนื้อชั้นลึก และ อโรม่า หินร้อน",{90:1200,120:1400},N("Deep tissue + aroma oil hot stone","Глубокий массаж + аромамасло и горячие камни","深层组织按摩与香薰热石疗法","डीप टिश्यू + अरोमा हॉट स्टोन","الأنسجة العميقة + الحجر الساخن بالزيت العطري","Tiefengewebe + Aromaöl-Hot-Stone"),["n2"]],
+["r9","ther","นวดออฟฟิศซินโดรม และ ประคบสมุนไพร",{90:1000,120:1300},N("Office syndrome + hot herbal compress","«Офисный синдром» + горячие травяные мешочки","办公室综合症按摩与草本热敷","ऑफ़िस सिंड्रोम + गर्म हर्बल सिकाई","متلازمة المكتب + كمادات أعشاب ساخنة","Office-Syndrom + heiße Kräuterstempel"),["n2"]],
+["r10","ther","นวดน้ำมันอโรม่าและประคบสมุนไพร",{90:900,120:1200},N("Aroma oil + hot herbal compress","Аромамасло + горячие травяные мешочки","香薰精油按摩和草药热敷球","अरोमा ऑयल + गर्म हर्बल सिकाई","زيت عطري + كمادات أعشاب ساخنة","Aromaöl + heiße Kräuterstempel"),["n2"]],
+["n2","focus","นวดเท้าและขาด้วยยาหม่องสมุนไพร",{60:350,90:500,120:600},N("★ Foot & legs massage with herbal balm","★ Массаж стоп и ног с травяным бальзамом","★ 草本膏足部及腿部按摩","★ हर्बल बाम से पैर और टांगों की मसाज","★ تدليك القدمين والساقين ببلسم الأعشاب","★ Fuß- & Beinmassage mit Kräuterbalsam"),["n1"]],
+["n1","focus","นวดศีรษะ บ่า มือ",{60:400,90:550},N("Head, shoulder & hands massage","Массаж головы, плеч и рук","头部、肩部和手部按摩","सिर, कंधे और हाथों की मसाज","تدليك الرأس والكتفين واليدين","Kopf-, Schulter- & Handmassage"),["n2"]],
+["n3","focus","นวดศีรษะ บ่าไหล่ หลัง ด้วยยาหม่องสมุนไพร",{60:450,90:650,120:800},N("Head, back & shoulders with herbal balm","Голова, спина и плечи с травяным бальзамом","草本膏头部、背部及肩部按摩","हर्बल बाम से सिर, पीठ और कंधे","الرأس والظهر والكتفين ببلسم الأعشاب","Kopf, Rücken & Schultern mit Kräuterbalsam"),["n2"]],
+["r3","focus","นวดคอ บ่า ไหล่ หลัง และเท้า",{60:500,90:650,120:750},N("Head, shoulders, back & foot massage","Голова, плечи, спина и стопы","头肩背及足部按摩","सिर, कंधे, पीठ और पैरों की मसाज","الرأس والكتفين والظهر والقدمين","Kopf, Schultern, Rücken & Füße"),[]]];
+
+const FRN={"n4": "Massage thaï traditionnel", "n5": "Massage thaï à l'huile", "r4": "Massage thaï au baume aux herbes", "r5": "Massage thaï & des pieds", "r6": "Massage thaï & nuque-épaules", "n6": "Massage relaxant à l'huile (sans parfum)", "n7": "Massage aux huiles aromatiques", "n9": "Massage chaud aux huiles aromatiques", "n10": "Massage à l'huile de coco vierge bio", "r1": "Huile aromatique + nuque, épaules, dos & pieds", "r2": "Massage à l'huile + nuque, épaules & dos", "r11": "Massage au gel d'aloe vera (après-soleil)", "r12": "Gommage corporel + massage aromatique", "n8": "Massage sportif / tissus profonds", "r7": "Huiles aromatiques & pierres chaudes", "r8": "Tissus profonds + pierres chaudes aromatiques", "r9": "« Syndrome du bureau » + pochons d'herbes chauds", "r10": "Huile aromatique + pochons d'herbes chauds", "n2": "★ Massage des pieds & jambes au baume aux herbes", "n1": "Massage tête, épaules & mains", "n3": "Tête, dos & épaules au baume aux herbes", "r3": "Massage tête, épaules, dos & pieds"},KON={"n4": "전통 타이 마사지", "n5": "오일 타이 마사지", "r4": "허브 밤 타이 마사지", "r5": "타이 & 발 마사지", "r6": "타이 & 목·어깨 마사지", "n6": "무향 릴랙스 오일 마사지", "n7": "아로마 오일 마사지", "n9": "따뜻한 아로마 오일 마사지", "n10": "유기농 버진 코코넛 오일 마사지", "r1": "아로마 오일 + 목·어깨·등·발", "r2": "오일 마사지 + 목·어깨·등", "r11": "알로에 쿨링 젤 마사지 (애프터 선)", "r12": "바디 스크럽 + 아로마 오일 마사지", "n8": "스포츠 / 딥티슈 마사지", "r7": "아로마 오일 & 핫스톤 마사지", "r8": "딥티슈 + 아로마 핫스톤", "r9": "오피스 증후군 + 허브 온찜질", "r10": "아로마 오일 + 허브 온찜질", "n2": "★ 허브 밤 발·다리 마사지", "n1": "머리·어깨·손 마사지", "n3": "허브 밤 머리·등·어깨 마사지", "r3": "머리·어깨·등·발 마사지"};
+S.forEach(s=>{s[4].fr=FRN[s[0]]||s[4].en;s[4].ko=KON[s[0]]||s[4].en});
+
+const U={
+en:{tag:"Welcome! Choose your massage in your language",pop:"We recommend",from:"from",more:"See the full menu",less:"Hide the full menu",min:"min",dur:"How long would you like?",rec:"Recommended",
+ up:["Treat yourself to {m} min?","Only +{p} — {x} more minutes to truly let go. 60 minutes often feels too short."],
+ foot:["Add a foot & legs massage?","Walked a lot today? Warm herbal balm makes tired legs feel light again."],
+ head:["Add head, shoulders & hands?","Melt away the tension from your phone and your bag — the perfect finish."],
+ yes:"Yes, add it",no:"No thanks, continue",your:"Your choice",total:"Total",show:"Show to staff",change:"Change",close:"Close",added:"added",rt:"Enjoyed your massage?",rs:"Leave us a review on Google — it helps us a lot",special:"Special for you",ltop:["The real Thai classic","Deep relaxation with aroma oils","Perfect after a day of walking"]},
+ru:{tag:"Добро пожаловать! Выберите массаж на своём языке",pop:"Мы рекомендуем",from:"от",more:"Всё меню",less:"Скрыть меню",min:"мин",dur:"Сколько времени?",rec:"Советуем",
+ up:["Побаловать себя {m} мин?","Всего +{p} — ещё {x} минут, чтобы полностью расслабиться. Час часто пролетает слишком быстро."],
+ foot:["Добавить массаж стоп и ног?","Много ходили сегодня? Тёплый травяной бальзам снимет усталость, ноги станут лёгкими."],
+ head:["Добавить голову, плечи и руки?","Снимите напряжение от телефона и сумки — идеальное завершение."],
+ yes:"Да, добавить",no:"Нет, спасибо",your:"Ваш выбор",total:"Итого",show:"Показать персоналу",change:"Изменить",close:"Закрыть",added:"добавлено",rt:"Понравился массаж?",rs:"Оставьте отзыв в Google — это очень нам помогает",special:"Специально для вас",ltop:["Настоящая тайская классика","Глубокое расслабление с аромамаслами","То, что нужно после дня прогулок"]},
+zh:{tag:"欢迎！用您的语言选择按摩",pop:"为您推荐",from:"起",more:"查看完整菜单",less:"收起菜单",min:"分钟",dur:"您想按多久？",rec:"推荐",
+ up:["升级到 {m} 分钟？","只需 +{p}，多 {x} 分钟彻底放松。60 分钟常常感觉太短。"],
+ foot:["加一个足部和腿部按摩？","今天走了很多路？温热草本膏让疲惫的双腿重新轻松。"],
+ head:["加头部、肩部和手部按摩？","释放手机和背包带来的紧绷，完美收尾。"],
+ yes:"好，加上",no:"不用了，继续",your:"您的选择",total:"合计",show:"出示给工作人员",change:"修改",close:"关闭",added:"已添加",rt:"喜欢这次按摩吗？",rs:"请在 Google 上给我们留下评价",special:"为您推荐",ltop:["地道的泰式经典","芳香精油深度放松","逛了一天后的最佳选择"]},
+hi:{tag:"स्वागत है! अपनी भाषा में मसाज चुनें",pop:"हमारी सलाह",from:"से",more:"पूरा मेन्यू देखें",less:"मेन्यू छिपाएँ",min:"मिनट",dur:"कितना समय चाहेंगे?",rec:"सुझाया गया",
+ up:["{m} मिनट का आनंद लें?","सिर्फ़ +{p} — पूरी तरह आराम के लिए {x} मिनट और। 60 मिनट अक्सर कम लगते हैं।"],
+ foot:["पैर और टांगों की मसाज जोड़ें?","आज बहुत चले? गर्म हर्बल बाम थकी टांगों को फिर हल्का कर देता है।"],
+ head:["सिर, कंधे और हाथ जोड़ें?","फ़ोन और बैग का तनाव दूर करें — एकदम सही अंत।"],
+ yes:"हाँ, जोड़ें",no:"नहीं, आगे बढ़ें",your:"आपकी पसंद",total:"कुल",show:"स्टाफ़ को दिखाएँ",change:"बदलें",close:"बंद करें",added:"जोड़ा गया",rt:"मसाज पसंद आई?",rs:"Google पर रिव्यू दें — इससे हमें बहुत मदद मिलती है",special:"आपके लिए खास",ltop:["असली थाई क्लासिक","अरोमा तेलों से गहरा आराम","दिन भर घूमने के बाद एकदम सही"]},
+ar:{tag:"أهلاً بك! اختر التدليك بلغتك",pop:"ننصحك بـ",from:"من",more:"القائمة الكاملة",less:"إخفاء القائمة",min:"دقيقة",dur:"كم من الوقت تفضّل؟",rec:"ننصح به",
+ up:["دلّل نفسك بـ {m} دقيقة؟","فقط +{p} — {x} دقيقة إضافية لاسترخاء كامل. غالباً ما تبدو الستون دقيقة قصيرة جداً."],
+ foot:["إضافة تدليك القدمين والساقين؟","مشيت كثيراً اليوم؟ بلسم الأعشاب الدافئ يجعل الساقين خفيفتين من جديد."],
+ head:["إضافة الرأس والكتفين واليدين؟","تخلّص من توتر الهاتف والحقيبة — الختام المثالي."],
+ yes:"نعم، أضف",no:"لا شكراً، متابعة",your:"اختيارك",total:"المجموع",show:"اعرض على الموظفين",change:"تغيير",close:"إغلاق",added:"تمت الإضافة",rt:"هل أعجبك التدليك؟",rs:"اترك لنا تقييماً على Google",special:"خصيصاً لك",ltop:["الكلاسيكي التايلاندي الأصيل","استرخاء عميق بالزيوت العطرية","مثالي بعد يوم من المشي"]},
+de:{tag:"Willkommen! Wählen Sie Ihre Massage in Ihrer Sprache",pop:"Unsere Empfehlung",from:"ab",more:"Ganze Karte ansehen",less:"Karte ausblenden",min:"Min.",dur:"Wie lange möchten Sie?",rec:"Empfohlen",
+ up:["Gönnen Sie sich {m} Min.?","Nur +{p} — {x} Minuten mehr zum völligen Abschalten. 60 Minuten fühlen sich oft zu kurz an."],
+ foot:["Fuß- & Beinmassage dazu?","Viel gelaufen heute? Warmer Kräuterbalsam macht müde Beine wieder leicht."],
+ head:["Kopf, Schultern & Hände dazu?","Lösen Sie die Spannung von Handy und Tasche — der perfekte Abschluss."],
+ yes:"Ja, hinzufügen",no:"Nein danke, weiter",your:"Ihre Auswahl",total:"Gesamt",show:"Dem Personal zeigen",change:"Ändern",close:"Schließen",added:"hinzugefügt",rt:"Hat Ihnen die Massage gefallen?",rs:"Hinterlassen Sie uns eine Google-Bewertung",special:"Speziell für Sie",ltop:["Der echte Thai-Klassiker","Tiefe Entspannung mit Aromaölen","Perfekt nach einem Tag voller Wege"]}};
+U.fr={"tag": "Bienvenue ! Choisissez votre massage dans votre langue", "pop": "Nos recommandations", "from": "dès", "more": "Voir toute la carte", "less": "Masquer la carte", "min": "min", "dur": "Quelle durée souhaitez-vous ?", "rec": "Recommandé", "up": ["Offrez-vous {m} min ?", "Seulement +{p} — {x} minutes de plus pour vraiment lâcher prise. 60 minutes, c'est souvent trop court."], "foot": ["Ajouter un massage des pieds & jambes ?", "Beaucoup marché aujourd'hui ? Le baume aux herbes chaud allège les jambes fatiguées."], "head": ["Ajouter tête, épaules & mains ?", "Libérez les tensions du téléphone et du sac — la touche finale parfaite."], "yes": "Oui, ajouter", "no": "Non merci, continuer", "your": "Votre choix", "total": "Total", "show": "Montrer au personnel", "change": "Modifier", "close": "Fermer", "added": "ajouté", "rt": "Vous avez aimé votre massage ?", "rs": "Laissez-nous un avis sur Google — cela nous aide beaucoup", "special": "Spécialement pour vous", "ltop": ["Le vrai classique thaï", "Relaxation profonde aux huiles aromatiques", "Parfait après une journée de marche"]};U.ko={"tag": "환영합니다! 원하는 언어로 마사지를 선택하세요", "pop": "추천 메뉴", "from": "부터", "more": "전체 메뉴 보기", "less": "메뉴 접기", "min": "분", "dur": "얼마 동안 받으시겠어요?", "rec": "추천", "up": ["{m}분으로 업그레이드할까요?", "+{p}만 추가하면 {x}분 더 깊이 쉴 수 있어요. 60분은 짧게 느껴지는 경우가 많아요."], "foot": ["발·다리 마사지를 추가할까요?", "오늘 많이 걸으셨나요? 따뜻한 허브 밤이 지친 다리를 가볍게 해 줘요."], "head": ["머리·어깨·손 마사지를 추가할까요?", "휴대폰과 가방으로 쌓인 긴장을 풀어 주는 완벽한 마무리."], "yes": "네, 추가할게요", "no": "괜찮아요, 계속", "your": "선택 내역", "total": "합계", "show": "직원에게 보여주기", "change": "변경", "close": "닫기", "added": "추가됨", "rt": "마사지는 만족스러우셨나요?", "rs": "Google 리뷰를 남겨 주세요 — 큰 도움이 됩니다", "special": "고객님을 위한 추천", "ltop": ["정통 타이 클래식", "아로마 오일로 깊은 휴식", "하루 종일 걸은 뒤에 딱"]};
+const POP=[["n4",90],["n7",90],["n2",60]];
+const byId=Object.fromEntries(S.map(s=>[s[0],s]));
+const $=q=>document.querySelector(q);
+let lang=(navigator.language||"en").slice(0,2);if(!LANGS[lang])lang="en";
+let cart=[];// {id,m,add:bool}
+let full=false,offersLeft=[],mainId=null,firstDur=0;
+const fmt=n=>n.toLocaleString("en-US")+" "+SALON.cur;
+const durs=s=>Object.keys(s[3]).map(Number).sort((a,b)=>a-b);
+const recDur=s=>{const d=durs(s);return d.includes(90)&&s[1]!=="focus"?90:d[0]};
+const fill=(t,o)=>t.replace(/\{(\w)\}/g,(_,k)=>o[k]);
+function renderMain(){
+  const u=U[lang];
+  document.documentElement.lang=lang;document.body.dir=lang==="ar"?"rtl":"ltr";
+  $("#tag").textContent=u.tag;$("#hPop").textContent=u.pop;$("#moreBtn").textContent=full?u.less:u.more;
+  $("#revt").textContent=u.rt;$("#revs").textContent=u.rs;$("#rev").href=SALON.review;$("#sclose").textContent=u.close;
+  $("#langs").innerHTML=Object.entries(LANGS).map(([k,v])=>`<button data-l="${k}" aria-pressed="${k===lang}">${v[0]}</button>`).join("");
+  $("#pop").innerHTML=POP.map(([id,m],i)=>{const s=byId[id];return `<button class="pc" data-pick="${id}"><span class="rk">★</span><div class="nm">${s[4][lang].replace("★ ","")}</div><div class="ln">${u.ltop[i]}</div><div class="fr">${u.from} ${fmt(s[3][durs(s)[0]])}</div></button>`}).join("");
+  const f=$("#full");f.hidden=!full;
+  if(full)f.innerHTML=Object.keys(CATS.en).map(c=>`<details class="cat" open><summary>${CATS[lang][c]}</summary>`+S.filter(s=>s[1]===c).map(s=>`<button class="row" data-pick="${s[0]}"><span><span class="nm">${s[4][lang].replace("★ ","")}</span><br><span class="th">${s[2]}</span></span><b>${u.from} ${fmt(s[3][durs(s)[0]])}</b></button>`).join("")+`</details>`).join("");
+}
+const ov=$("#ov"),sh=$("#sh");
+const open=html=>{sh.innerHTML=`<button class="x" data-act="close">✕</button>`+html;ov.classList.add("show");sh.scrollTop=0};
+const closeSheet=()=>ov.classList.remove("show");
+function askDuration(id){
+  const s=byId[id],u=U[lang],r=recDur(s);mainId=id;
+  open(`<h3>${s[4][lang].replace("★ ","")}</h3><div class="th">${s[2]}</div><div class="th">${u.dur}</div><div class="durs">`+
+   durs(s).map(m=>`<button class="dur${m===r?" rec":""}" data-dur="${m}"><span>${m} ${u.min}${m===r?`<span class="tg">${u.rec}</span>`:""}</span><b>${fmt(s[3][m])}</b></button>`).join("")+`</div>`);
+}
+function buildOffers(id,m){
+  const s=byId[id],ds=durs(s),i=ds.indexOf(m),o=[];
+  if(i>-1&&i<ds.length-1&&m<90)o.push({k:"up",id,m:ds[i+1],plus:s[3][ds[i+1]]-s[3][m],x:ds[i+1]-m});
+  const pair=["n2","r1","r3","r5"].includes(id)?"n1":"n2";
+  if(pair!==id&&byId[pair]){const q=byId[pair],d=durs(q)[0];o.push({k:pair==="n2"?"foot":"head",id:pair,m:d,plus:q[3][d]});}
+  return o;
+}
+function nextOffer(){
+  const u=U[lang];
+  if(!offersLeft.length){summary();return}
+  const o=offersLeft[0];track("offer-"+o.k);
+  const t=u[o.k];
+  open(`<div class="off"><div class="ic">✦ ${u.special}</div><div class="tt">${fill(t[0],{m:o.m})}</div><div class="tx">${fill(t[1],{p:fmt(o.plus),x:o.x||""})}</div><div class="pr">+${fmt(o.plus)}</div>
+  <button class="yes" data-act="yes">${u.yes}</button><button class="no" data-act="no">${u.no}</button></div>`);
+}
+const total=()=>cart.reduce((a,c)=>a+byId[c.id][3][c.m],0);
+function summary(){
+  const u=U[lang];
+  open(`<h3>${u.your}</h3><div class="sum">`+cart.map(c=>`<div class="li"><span>${byId[c.id][4][lang].replace("★ ","")} · ${c.m} ${u.min}${c.add?` <span class="add">✓ ${u.added}</span>`:""}</span><b>${fmt(byId[c.id][3][c.m])}</b></div>`).join("")+
+  `<div class="tot"><span>${u.total}</span><span>${fmt(total())}</span></div></div><button class="yes" data-act="staff">${u.show}</button><button class="no" data-act="reset">${u.change}</button>`);
+}
+function staff(){
+  const base=byId[cart[0].id][3],extra=total()-base[firstDur];
+  track(extra>0?"staff-with-addon":"staff-no-addon");if(extra>0)track("staff-extra-"+extra+"-baht");
+  $("#slang").textContent="ภาษาลูกค้า: "+LANGS[lang][1];
+  $("#slist").innerHTML=cart.map(c=>`<div class="li"><span>${c.add?'<span class="ad">เพิ่ม</span>':""}${byId[c.id][2]} · ${c.m} นาที</span><span>${fmt(byId[c.id][3][c.m])}</span></div>`).join("");
+  $("#stot").textContent=fmt(total());
+  closeSheet();$("#staff").classList.add("show");
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("[data-l],[data-pick],[data-dur],[data-act],#moreBtn,#sclose");if(!t)return;
+  if(t.dataset.l){lang=t.dataset.l;track("lang-"+lang);renderMain();return}
+  if(t.id==="moreBtn"){full=!full;renderMain();if(full)track("full-menu");return}
+  if(t.id==="sclose"){$("#staff").classList.remove("show");return}
+  if(t.dataset.pick){cart=[];track("pick");track("pick-"+t.dataset.pick);askDuration(t.dataset.pick);return}
+  if(t.dataset.dur){const m=+t.dataset.dur;firstDur=m;cart=[{id:mainId,m,add:false}];offersLeft=buildOffers(mainId,m);nextOffer();return}
+  const a=t.dataset.act;
+  if(a==="close"){closeSheet();return}
+  if(a==="yes"){const o=offersLeft.shift();track("yes-"+o.k);if(o.k==="up"){cart[0].m=o.m;cart[0].add=true}else cart.push({id:o.id,m:o.m,add:true});nextOffer();return}
+  if(a==="no"){const o=offersLeft.shift();track("no-"+o.k);nextOffer();return}
+  if(a==="staff"){staff();return}
+  if(a==="reset"){cart=[];closeSheet();return}
+});
+ov.addEventListener("click",e=>{if(e.target===ov)closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeSheet();$("#staff").classList.remove("show")}});
+hit("/naya/scan",false);track("lang-"+lang);
+renderMain();
+}
 </script>
-</body></html>
+</body>
+</html>
